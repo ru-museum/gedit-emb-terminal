@@ -5,7 +5,7 @@ Embedded-Terminal-Plugin written in C for GEdit ( v51 later )
 これはC言語により作成された **GEdit v51** 以降向けのプラグインです。  
 以前のものは **Python** により作成されており、最新バージョンの方針で動作しなくなった為 **AI** で試作して見ました。
 
-# 動作環境
+# 作業環境
 Debian 7.3.8-1 (2026-12-06) x86_64 GNU/Linux(sid)  
 GEdit v51.1
 
