@@ -23,10 +23,11 @@ src_dir
    └── libc-terminal.so    // ３. で生成されるファイル
 ~~~
 
-3. 上記で生成されたコードをコンパイルします：
+3. 上記で生成されたコード `c-terminal-plugin.c` を次のコマンドでコンパイルします：
 ~~~
 # gcc -shared -fPIC c-terminal-plugin.c -o libc-terminal.so $(pkg-config --cflags libgedit-tepl-6 --libs gedit libpeas-1.0 vte-2.91)
 ~~~
+　　※ 作業ディレクトリ内に **libc-terminal.so** が生成されます。  
 　　※ 環境により「WARNING」「ERROR」等の出る場合は各々修正を行って下さい。
 
 # Gedit への構築 
