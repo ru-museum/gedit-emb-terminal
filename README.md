@@ -12,15 +12,15 @@ GEdit v51.1
 # Google検索（AI）に依る作成手順 
 1. Googleで以下の文章を検索します：  
 主検索文：「gedit51 plugin作成 embedded terminal C言語」  
-追加文１：ヘッダとパネル追加メソッドを合わせてください (一部エラー修正) 
+追加文１：ヘッダとパネル追加メソッドを合わせてください　　(一部エラー修正)  
 追加文２：terminalの右クリックでファイルのディレクトリに移動する機能の追加
 
 2. 作業ディレクトリを作成し生成ファイルを置きます：
 ~~~
-dir
- ├── c-terminal-plugin.c
- ├── c-terminal.plugin
- └── libc-terminal.so    // ３. で生成されるファイル
+src_dir
+   ├── c-terminal-plugin.c
+   ├── c-terminal.plugin
+   └── libc-terminal.so    // ３. で生成されるファイル
 ~~~
 
 3. 上記で生成されたコードをコンパイルします：
