@@ -1,0 +1,8 @@
+[Plugin]
+Module=c-terminal
+IAge=3
+Name=C Embedded Terminal
+Description=Embedded terminal written in C using VTE
+Authors=Your Name
+Copyright=Copyright © 2026 Your Name
+
