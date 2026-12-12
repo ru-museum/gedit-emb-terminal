@@ -1,5 +1,5 @@
 # gedit-emb-terminal
-Embedded-Terminal-Plugin written in C for GEdit ( GEdit v51 later )
+Embedded-Terminal-Plugin written in C for GEdit ( v51 later )
 
 # 概要
 これはC言語により作成された **GEdit v51** 以降向けのプラグインです。  
