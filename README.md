@@ -1,13 +1,13 @@
 # gedit-emb-terminal
-Embedded-Terminal-Plugin written in C for GEdit ( v51 later )
+Embedded-Terminal-Plugin written in C for gedit ( v51 later )
 
 # 概要
-これはC言語により作成された **GEdit v51** 以降向けのプラグインです。  
+これはC言語により作成された **gedit v51** 以降向けのプラグインです。  
 以前のものは **Python** により作成されており、最新バージョンの方針で動作しなくなった為 **AI** で試作して見ました。
 
 # 作業環境
 Debian 7.3.8-1 (2026-12-06) x86_64 GNU/Linux(sid)  
-GEdit v51.1
+gedit v51.1
 
 # Google検索（AI）に依る作成手順 
 1. Googleで以下の文章を検索し生成させました：  
@@ -30,7 +30,7 @@ src_dir
 　　※ 作業ディレクトリ内に **libc-terminal.so** が生成されます。  
 　　※ 環境により「WARNING」「ERROR」等の出る場合は各々修正を行って下さい。
 
-# Gedit への構築 
+# gedit への構築 
 
 1. プラグインファイルを配置します：
 ~~~
