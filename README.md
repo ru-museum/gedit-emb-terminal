@@ -2,50 +2,59 @@
 Embedded-Terminal-Plugin written in C for gedit ( v51 later )
 
 # 概要
-これはC言語により作成された **gedit v51** 以降向けのプラグインです。  
-以前のものは **Python** により作成されており、最新バージョンの方針で動作しなくなった為 **AI** で試作して見ました。
+現在 **Python** 依存を除くという最新バージョンの方針により `gedit-plugins` には `enbedded-terminal` は同梱されていません。    
+そこで **AI** を用いて、**C言語**によるプラグインを試作して見ました。  
+
+【注意】  
+- このプラグインは **gedit v51.1** で動作確認しています。  
+- 以前のバージョンでの確認は行っていません。
 
 # 作業環境
 Debian 7.3.8-1 (2026-12-06) x86_64 GNU/Linux(sid)  
 gedit v51.1
 
-# Google検索（AI）に依る作成手順 
-1. Googleで以下の文章を検索し生成させました：  
-主検索文：「gedit51 plugin作成 embedded terminal C言語」  
-追加文１：ヘッダとパネル追加メソッドを合わせてください　　(一部エラー修正)  
-追加文２：terminalの右クリックでファイルのディレクトリに移動する機能の追加
-
-2. 作業ディレクトリを作成し生成ファイルを置きます：
-~~~
-src_dir
-   ├── c-terminal-plugin.c
-   ├── c-terminal.plugin
-   └── libc-terminal.so    // ３. で生成されるファイル
-~~~
-
-3. 上記で生成されたコード **`c-terminal-plugin.c`** を次のコマンドでコンパイルします：
-~~~
-# gcc -shared -fPIC c-terminal-plugin.c -o libc-terminal.so $(pkg-config --cflags libgedit-tepl-6 --libs gedit libpeas-1.0 vte-2.91)
-~~~
-　　※ 作業ディレクトリ内に **`libc-terminal.so`** が生成されます。  
-　　※ 環境により「WARNING」「ERROR」等の出る場合は各々修正を行って下さい。
-
-# gedit への構築 
-
-1. プラグインファイルを配置します：
+# 使用手順 
+1. プラグインファイル`c-terminal.plugin`と`libc-terminal.so`を配置します：
 ~~~
 /.local/share/gedit/plugins/
                         ├── c-terminal.plugin
                         └── libc-terminal.so
 ~~~
-2. Preferences（設定） ⇨ Plugins  
+2. Menu（&#9776;） ⇨ 設定（Preferences） ⇨ Plugins  
 [レ] **C Embedded Terminal**
 4. Menu（&#9776;） ⇨ View  
  **Bottom Panel**  [レ]  
-5. Terminal 内の右クリックでファイルのディレクトリに移動出来ます。
+5. Terminal 内の右クリックで、開かれているファイルのディレクトリへ移動出来ます。
 
+# Google検索（AI）に依る生成手順 
+- Googleで以下の文章を検索し生成させました：  
+　　  
+主検索文：「gedit51 plugin作成 embedded terminal C言語」  
+追加文１：ヘッダとパネル追加メソッドを合わせてください　　(一部エラー修正)  
+追加文２：terminalの右クリックでファイルのディレクトリに移動する機能の追加
+
+# 自身によるコンパイル手順 
+- `c-terminal-plugin.c` を修正したい、或いは自身でコンパイルする場合は以下で出来ます：
+1. 作業ディレクトリを作成し生成ファイル **`c-terminal-plugin.c`** を置きます：
+2. 次のコマンドでコンパイルします：
+~~~
+# gcc -shared -fPIC c-terminal-plugin.c -o libc-terminal.so $(pkg-config --cflags libgedit-tepl-6 --libs gedit libpeas-1.0 vte-2.91)
+~~~
+3. 作業ディレクトリ内に **`libc-terminal.so`** が生成されます。  
+~~~
+work_dir
+   ├── c-terminal-plugin.c
+   └── libc-terminal.so
+~~~
+　　※ 環境により「WARNING」「ERROR」等の出る場合は各々修正を行って下さい。
 
 # 利用上の注意 
+- 利用に当たっては著作権に配慮し、以下の「**AI による概要**」を参考にして下さい。
+
+## Googleの規約上の扱い
+- 所有権の主張なし：Googleの生成AI関連規約では、ユーザーが作成したオリジナルコンテンツについて、Googleが所有権を主張しない旨が定められています。
+- 他者への類似出力：Googleは同一または類似のコンテンツを他者に対して生成する権利などを留保しています。
+- 禁止事項の遵守：他者の知的財産権（著作権・商標権）やプライバシー・肖像権を侵害するコンテンツの作成・配布は禁止されています。詳細はGoogleの生成 AI の使用禁止に関するポリシーで確認できます。
 
 ## google検索のaiでアプリ開発 著作権侵害
 
@@ -69,6 +78,7 @@ Googleの検索やAI機能を使ってアプリ開発をする場合、既存の
 
 # TODO 
 - External Tools
+- Snippets
 
 
 
